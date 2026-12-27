@@ -1,158 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voice Adda</title> 
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voice Adda</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#100c20;color:white;
-font-family:Arial,sans-serif}
-header{padding:24px;text-align:center;
-background:linear-gradient(120deg,#711cff,#e62e98)}
-h1{margin:0;font-size:32px}
-main{max-width:650px;margin:auto;padding:18px}
-.hero{text-align:center;padding:25px 0}
-.card{background:#211936;border-radius:18px;
-padding:18px;margin:14px 0;border:1px solid #3c2b57}
-button,input{width:100%;padding:14px;
-border:0;border-radius:12px;font-size:16px;
-margin:6px 0}
-button{background:linear-gradient(90deg,#852bff,#e832a5);
-color:white;cursor:pointer}
-.secondary{background:#392951}
-input{background:#120e21;color:white}
-.row{display:flex;gap:10px}
-.row button{flex:1}
-#status{text-align:center;color:#ffc568}
-#chat{display:none}
-#messages{height:180px;overflow:auto;padding:10px}
-.msg{background:#392951;padding:10px;
-border-radius:10px;margin:6px 0;overflow-wrap:anywhere}
-small{color:#c5b6df}
+:root{color-scheme:dark;--bg:#101021;--card:#20213a;--accent:#9c72ff;--pink:#ed579a;--text:#f8f7ff;--muted:#c3bed8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#35255e,var(--bg) 50%);font:16px system-ui,sans-serif;color:var(--text);min-height:100vh}header{text-align:center;padding:28px 16px 16px}h1{margin:0;font-size:36px}h2{font-size:22px;margin:0 0 12px}h3{margin:0 0 5px}p{color:var(--muted);margin:8px 0}main{max-width:700px;margin:auto;padding:14px}.card{background:var(--card);border:1px solid #3c385a;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 25px #0002}button,input{font:inherit;border:0;border-radius:12px;padding:13px;width:100%;margin:5px 0}button{background:linear-gradient(100deg,#7954e8,#d64f9a);color:white;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:default}button.secondary{background:#373550}input{background:#111126;color:white;border:1px solid #4c466c}button:focus-visible,input:focus-visible{outline:3px solid #c9a8ff}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}.tag{font-size:12px;background:#3b3159;border-radius:20px;padding:5px 10px;display:inline-block;color:#e6d9ff}#chat{display:none}#messages{height:230px;overflow:auto;background:#141428;border-radius:12px;padding:10px;overflow-wrap:anywhere}.msg{padding:8px 10px;background:#30304e;border-radius:10px;margin:6px 0}.msg small{display:block;color:#c4b6ef;margin-bottom:3px}#status{font-size:14px;color:#ffd38b;white-space:pre-wrap}small{color:var(--muted)}details summary{cursor:pointer;color:#e2d3ff}a{color:#cdb7ff}footer{text-align:center;padding:16px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🎙️ Voice Adda</h1>
-<p>बोलो • सुनो • दोस्त बनाओ</p>
-</header>
-
+<header><h1>🎙️ Voice Adda</h1><p>बोलो • सुनो • दोस्त बनाओ</p><span class="tag">Hindi + English · Audio only</span></header>
 <main>
-<div class="hero">
-<h2>अपनी आवाज़ से दुनिया जोड़ो</h2>
-<p>Hindi & English Voice Rooms</p>
+<section id="home">
+<div class="card"><h2>अपनी पहचान</h2><input id="username" maxlength="30" placeholder="अपना नाम / Your name" autocomplete="nickname"></div>
+<div class="card"><h2>🔥 Voice Rooms</h2>
+<div class="card"><h3>🇮🇳 Hindi Adda</h3><p>हिंदी में बातें और दोस्ती</p><button data-room="Hindi Adda">Join Room 🎧</button></div>
+<div class="card"><h3>🌍 English Lounge</h3><p>Talk and make friends</p><button data-room="English Lounge">Join Room 🎧</button></div>
+<div class="card"><h3>🎵 Music Adda</h3><p>संगीत और मस्ती</p><button data-room="Music Adda">Join Room 🎧</button></div>
 </div>
-
-<section id="rooms">
-<h2>🔥 Voice Rooms</h2>
-
-<div class="card">
-<h3>🇮🇳 Hindi Adda</h3>
-<small>हिंदी में बातें और दोस्ती</small>
-<button onclick="joinRoom('Hindi Adda')">
-Join Room 🎧</button>
-</div>
-
-<div class="card">
-<h3>🌍 English Lounge</h3>
-<small>Talk and make friends</small>
-<button onclick="joinRoom('English Lounge')">
-Join Room 🎧</button>
-</div>
-
-<div class="card">
-<h3>🎵 Music Adda</h3>
-<small>संगीत और मस्ती</small>
-<button onclick="joinRoom('Music Adda')">
-Join Room 🎧</button>
-</div>
-
-<div class="card">
-<h3>✨ अपना कमरा बनाओ</h3>
-<input id="roomName" placeholder="Room का नाम">
-<button onclick="createRoom()">Create Room</button>
-</div>
+<div class="card"><h3>✨ अपना कमरा बनाओ</h3><input id="roomName" maxlength="60" placeholder="Room का नाम"><button id="create">Create & Join Room</button></div>
 </section>
-
 <section id="chat" class="card">
-<h2 id="roomTitle"></h2>
-<p id="micStatus">माइक बंद है</p>
-
-<div class="row">
-<button onclick="toggleMic()">🎤 Mic</button>
-<button class="secondary" onclick="leaveRoom()">Leave</button>
-</div>
-
-<h3>💬 Chat</h3>
-<div id="messages"></div>
-<input id="message" placeholder="Message लिखें">
-<button onclick="sendMessage()">Send</button>
+<span class="tag" id="mode">Local demo</span><h2 id="roomTitle"></h2><p id="people">0 जुड़े</p>
+<div class="row"><button id="mic">🎙️ माइक चालू</button><button class="secondary" id="leave">बाहर निकलें</button></div>
+<p id="status" role="status" aria-live="polite"></p><div class="card"><small>माइक आवाज स्तर</small><meter id="level" min="0" max="100" value="0" style="width:100%"></meter><button class="secondary" id="testMic">🎤 अपनी आवाज टेस्ट करें (3 सेकंड)</button><audio id="testAudio" controls style="width:100%" hidden></audio></div>
+<h3>💬 Room Chat</h3><div id="messages" aria-live="polite"></div>
+<form id="chatForm"><div class="row"><input id="message" maxlength="500" placeholder="संदेश लिखें..." autocomplete="off"><button type="submit" style="max-width:105px">भेजें</button></div></form>
+<div id="audio"></div>
 </section>
-
-<p id="status"></p>
-</main>
-
+<details class="card"><summary>⚙️ असली Live Voice चालू करें / Setup</summary>
+<p>Supabase project का URL और public anon key डालें। दोनों फोन पर यही जानकारी चाहिए। Secret / service_role key कभी न डालें।</p>
+<input id="sbUrl" type="url" placeholder="https://your-project.supabase.co">
+<input id="sbKey" placeholder="Supabase public anon key / publishable key" type="password">
+<button id="save">सेटिंग सेव करें</button>
+<small>Supabase → Project Settings → API / Connect में public key मिलेगी। Realtime Broadcast और WebRTC से आवाज चलेगी। बिना सेटिंग के सिर्फ स्थानीय डेमो है।</small>
+</details>
+<p id="homeStatus" role="status"></p>
+</main><footer>Voice Adda · कोई वीडियो नहीं</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let stream=null;
-let currentRoom='';
-const status=document.getElementById('status');
-
-function joinRoom(name){
- currentRoom=name;
- document.getElementById('rooms').style.display='none';
- document.getElementById('chat').style.display='block';
- document.getElementById('roomTitle').textContent='🎙️ '+name;
- document.getElementById('messages').replaceChildren();
- status.textContent='आप '+name+' में हैं';
+'use strict';
+const $=id=>document.getElementById(id);
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const myId=uid();let room='',name='',channel=null,client=null,stream=null,muted=false,active=false,peers=new Map(),seen=new Set(),roomKey='',demo=false,joining=false;let meterContext=null,meterTimer=null;
+const rtc={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+const setStatus=t=>{$('status').textContent=t};
+function config(){return {url:$('sbUrl').value.trim(),key:$('sbKey').value.trim()}}
+try{$('sbUrl').value=localStorage.getItem('va_url')||'';$('sbKey').value=localStorage.getItem('va_key')||'';$('username').value=localStorage.getItem('va_name')||''}catch(e){}
+$('save').onclick=()=>{const c=config();if(!c.url||!c.key||!/^(https:\/\/)/.test(c.url)||/service_role|sb_secret_/i.test(c.key)){ $('homeStatus').textContent='सही HTTPS URL और public key डालें। Secret key नहीं।';return}try{localStorage.setItem('va_url',c.url);localStorage.setItem('va_key',c.key)}catch(e){}$('homeStatus').textContent='सेटिंग इस फोन में सेव हुई। अब दोनों फोन पर एक ही कमरा खोलें।'};
+document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>join(b.dataset.room));
+$('create').onclick=()=>{const r=$('roomName').value.trim();if(!r){$('homeStatus').textContent='पहले कमरे का नाम लिखें।';return}join(r)};
+function showMessage(n,t){const d=document.createElement('div');d.className='msg';const s=document.createElement('small');s.textContent=n;d.append(s,document.createTextNode(t));$('messages').append(d);$('messages').scrollTop=$('messages').scrollHeight}
+async function roomHash(s){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')}
+async function join(r){
+if(joining||active)return;joining=true;room=r;name=$('username').value.trim()||'Guest-'+myId.slice(0,4);try{localStorage.setItem('va_name',name)}catch(e){}
+$('home').style.display='none';$('chat').style.display='block';$('roomTitle').textContent='🎧 '+r;$('messages').replaceChildren();$('audio').replaceChildren();$('homeStatus').textContent='';
+const c=config();demo=!c.url||!c.key;$('mode').textContent=demo?'Local demo':'Live voice';
+try{
+if(!navigator.mediaDevices?.getUserMedia)throw new Error('माइक के लिए HTTPS या समर्थित ब्राउज़र जरूरी है।');
+stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});startMeter();
+if(demo){active=true;setStatus('डेमो मोड: माइक मिला। दूसरे फोन से जुड़ने के लिए नीचे Supabase सेटिंग भरें।');$('people').textContent='1 (आप)';return}
+if(!window.supabase)throw new Error('Supabase लाइब्रेरी नहीं खुली। इंटरनेट जाँचें।');
+client=window.supabase.createClient(c.url,c.key);
+roomKey=await roomHash(r.trim().toLowerCase());
+channel=client.channel('voice-adda-'+roomKey,{config:{broadcast:{self:false}}});
+channel.on('broadcast',{event:'signal'},({payload:p})=>{if(p&&p.from!==myId&&(!p.to||p.to===myId))handle(p).catch(e=>setStatus('कनेक्शन समस्या: '+e.message))});
+channel.subscribe(async status=>{if(status==='SUBSCRIBED'){active=true;setStatus('Live room तैयार। दूसरे फोन पर यही कमरा खोलें।');$('people').textContent='1 (आप)';await send({type:'join'})}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){setStatus('Live कनेक्शन नहीं बना। Supabase URL/key और इंटरनेट जाँचें।')}});
+}catch(e){setStatus('शामिल नहीं हो पाए: '+e.message+' माइक्रोफोन अनुमति दें और दोबारा कोशिश करें।');if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}finally{joining=false}
 }
-
-function createRoom(){
- const input=document.getElementById('roomName');
- const name=input.value.trim();
- if(!name){status.textContent='पहले Room का नाम लिखें';return;}
- joinRoom(name);
- input.value='';
+async function send(data){if(!channel||!active)return;const result=await channel.send({type:'broadcast',event:'signal',payload:{...data,from:myId,name}});if(result!=='ok')throw new Error('संदेश भेजने में दिक्कत')}
+function count(){$('people').textContent=(peers.size+1)+' जुड़े'}
+function drop(id){const x=peers.get(id);if(x){x.pc.close();x.audio.remove();peers.delete(id);count()}}
+function peer(id,n){
+if(peers.has(id))return peers.get(id);
+const pc=new RTCPeerConnection(rtc);const audio=document.createElement('audio');audio.autoplay=true;audio.playsInline=true;audio.setAttribute('playsinline','');$('audio').append(audio);
+const x={pc,audio,pending:[]};peers.set(id,x);stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+pc.ontrack=e=>{audio.srcObject=e.streams[0]||new MediaStream([e.track]);audio.play().catch(()=>setStatus('आवाज सुनने के लिए स्क्रीन पर टैप करें।'));};
+pc.onicecandidate=e=>{if(e.candidate)send({type:'ice',to:id,candidate:e.candidate.toJSON()}).catch(()=>{})};
+pc.onconnectionstatechange=()=>{if(pc.connectionState==='connected')setStatus('🔴 Live आवाज जुड़ी है।');if(['failed','closed'].includes(pc.connectionState))drop(id)};
+count();return x;
 }
-
-async function toggleMic(){
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());
-  stream=null;
-  document.getElementById('micStatus').textContent='माइक बंद है';
-  return;
- }
- try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  document.getElementById('micStatus').textContent='🎤 माइक चालू है';
- }catch(e){
-  document.getElementById('micStatus').textContent='माइक की अनुमति दें';
- }
+async function flush(x){for(const c of x.pending)await x.pc.addIceCandidate(c);x.pending=[]}
+async function handle(p){
+if(p.type==='leave'){drop(p.from);showMessage('Voice Adda',p.name+' बाहर गए।');return}
+if(p.type==='chat'){if(!seen.has(p.mid)){seen.add(p.mid);showMessage(p.name,p.text)}return}
+if(p.type==='join'){
+if(peers.has(p.from))return;
+const x=peer(p.from,p.name);const offer=await x.pc.createOffer();await x.pc.setLocalDescription(offer);await send({type:'offer',to:p.from,description:x.pc.localDescription});return;
 }
-
-function sendMessage(){
- const input=document.getElementById('message');
- const value=input.value.trim();
- if(!value)return;
- const div=document.createElement('div');
- div.className='msg';
- div.textContent=value;
- document.getElementById('messages').appendChild(div);
- input.value='';
+if(p.type==='offer'){
+const x=peer(p.from,p.name);await x.pc.setRemoteDescription(p.description);await flush(x);const answer=await x.pc.createAnswer();await x.pc.setLocalDescription(answer);await send({type:'answer',to:p.from,description:x.pc.localDescription});return;
 }
-
-function leaveRoom(){
- if(stream){
-  stream.getTracks().forEach(t=>t.stop());
-  stream=null;
- }
- document.getElementById('micStatus').textContent='माइक बंद है';
- document.getElementById('chat').style.display='none';
- document.getElementById('rooms').style.display='block';
- status.textContent='आप Room से बाहर आ गए';
- currentRoom='';
+const x=peers.get(p.from);if(!x)return;
+if(p.type==='answer'){await x.pc.setRemoteDescription(p.description);await flush(x)}
+if(p.type==='ice'){if(x.pc.remoteDescription)await x.pc.addIceCandidate(p.candidate);else x.pending.push(p.candidate)}
 }
+$('mic').onclick=()=>{if(!stream){setStatus('पहले माइक अनुमति दें और कमरे में दोबारा जाएँ।');return}muted=!muted;stream.getAudioTracks().forEach(t=>t.enabled=!muted);$('mic').textContent=muted?'🔇 माइक बंद':'🎙️ माइक चालू'};
+$('chatForm').onsubmit=async e=>{e.preventDefault();const t=$('message').value.trim();if(!t)return;if(!active){setStatus('पहले कमरे का कनेक्शन पूरा होने दें।');return}if(demo){showMessage(name,t);$('message').value='';return}const mid=uid();try{await send({type:'chat',text:t,mid});seen.add(mid);showMessage(name,t);$('message').value=''}catch(err){setStatus('संदेश नहीं भेजा गया: '+err.message)}};
+function stopMeter(){if(meterTimer)clearInterval(meterTimer);meterTimer=null;if(meterContext)meterContext.close().catch(()=>{});meterContext=null;$('level').value=0}
+function startMeter(){stopMeter();try{meterContext=new (window.AudioContext||window.webkitAudioContext)();const a=meterContext.createAnalyser();a.fftSize=256;meterContext.createMediaStreamSource(stream).connect(a);const data=new Uint8Array(a.fftSize);meterTimer=setInterval(()=>{if(!stream||muted){$('level').value=0;return}a.getByteTimeDomainData(data);let sum=0;for(const v of data)sum+=(v-128)*(v-128);$('level').value=Math.min(100,Math.sqrt(sum/data.length)*5)},100)}catch(e){}}
+$('testMic').onclick=()=>{if(!stream||muted){setStatus('माइक चालू करें और अनुमति दें।');return}if(!window.MediaRecorder){setStatus('इस ब्राउज़र में रिकॉर्डिंग टेस्ट उपलब्ध नहीं।');return}try{const rec=new MediaRecorder(stream);const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const a=$('testAudio');if(a.src)URL.revokeObjectURL(a.src);a.src=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));a.hidden=false;a.play().catch(()=>{});$('testMic').disabled=false;$('testMic').textContent='🎤 अपनी आवाज टेस्ट करें (3 सेकंड)'};rec.start();$('testMic').disabled=true;$('testMic').textContent='बोलिए… रिकॉर्डिंग जारी है';setTimeout(()=>{if(rec.state==='recording')rec.stop()},3000)}catch(e){setStatus('टेस्ट नहीं चला: '+e.message)}};
+$('leave').onclick=async()=>{active=false;joining=false;try{if(channel){await channel.send({type:'broadcast',event:'signal',payload:{type:'leave',from:myId,name}});await client.removeChannel(channel)}}catch(e){}channel=null;client=null;stopMeter();$('testAudio').pause();$('testAudio').hidden=true;for(const id of [...peers.keys()])drop(id);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}muted=false;$('mic').textContent='🎙️ माइक चालू';$('chat').style.display='none';$('home').style.display='block';setStatus('')};
+window.addEventListener('beforeunload',()=>{if(channel&&active)channel.send({type:'broadcast',event:'signal',payload:{type:'leave',from:myId,name}})});
 </script>
 </body>
 </html>
