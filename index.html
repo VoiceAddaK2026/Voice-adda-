@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Adda</title>
+
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#10101f;
+      color:white;
+    }
+    header{
+      background:#1d1738;
+      padding:20px;
+      text-align:center;
+    }
+    h1{color:#d88bff}
+    main{
+      max-width:500px;
+      margin:auto;
+      padding:20px;
+    }
+    .room{
+      background:#24213b;
+      padding:20px;
+      border-radius:18px;
+      margin-bottom:15px;
+    }
+    button,input{
+      width:100%;
+      padding:14px;
+      border:0;
+      border-radius:12px;
+      margin:6px 0;
+      font-size:16px;
+    }
+    button{
+      background:#923df5;
+      color:white;
+      cursor:pointer;
+    }
+    .join{background:#ec3b92}
+    #status{
+      color:#ffce76;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🎙️ Voice Adda</h1>
+    <p>बोलो • सुनो • दोस्त बनाओ</p>
+  </header>
+
+  <main>
+    <h2>Live Voice Rooms</h2>
+
+    <div class="room">
+      <h3>🇮🇳 Hindi Adda</h3>
+      <p>हिंदी में बातचीत</p>
+      <button class="join" onclick="joinRoom('Hindi Adda')">
+        Join Room
+      </button>
+    </div>
+
+    <div class="room">
+      <h3>🌍 English Lounge</h3>
+      <p>Talk and make friends</p>
+      <button class="join" onclick="joinRoom('English Lounge')">
+        Join Room
+      </button>
+    </div>
+
+    <h2>अपना कमरा बनाएँ</h2>
+
+    <input id="roomName"
+           placeholder="Room name">
+
+    <button onclick="createRoom()">
+      + Create Room
+    </button>
+
+    <p id="status"></p>
+  </main>
+
+  <script>
+    function joinRoom(name){
+      document.getElementById('status').textContent =
+        name + ' चुना गया।';
+    }
+
+    function createRoom(){
+      const input = document.getElementById('roomName');
+      const name = input.value.trim();
+
+      if(!name){
+        alert('कमरे का नाम लिखें');
+        return;
+      }
+
+      const room = document.createElement('div');
+      room.className = 'room';
+
+      const title = document.createElement('h3');
+      title.textContent = '🎙️ ' + name;
+
+      const button = document.createElement('button');
+      button.textContent = 'Join Room';
+      button.className = 'join';
+      button.onclick = () => joinRoom(name);
+
+      room.append(title,button);
+      document.querySelector('main').prepend(room);
+
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
