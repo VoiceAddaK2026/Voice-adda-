@@ -1,124 +1,158 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Voice Adda</title>
-
-  <style>
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Arial,sans-serif;
-      background:#10101f;
-      color:white;
-    }
-    header{
-      background:#1d1738;
-      padding:20px;
-      text-align:center;
-    }
-    h1{color:#d88bff}
-    main{
-      max-width:500px;
-      margin:auto;
-      padding:20px;
-    }
-    .room{
-      background:#24213b;
-      padding:20px;
-      border-radius:18px;
-      margin-bottom:15px;
-    }
-    button,input{
-      width:100%;
-      padding:14px;
-      border:0;
-      border-radius:12px;
-      margin:6px 0;
-      font-size:16px;
-    }
-    button{
-      background:#923df5;
-      color:white;
-      cursor:pointer;
-    }
-    .join{background:#ec3b92}
-    #status{
-      color:#ffce76;
-      text-align:center;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Adda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100c20;color:white;
+font-family:Arial,sans-serif}
+header{padding:24px;text-align:center;
+background:linear-gradient(120deg,#711cff,#e62e98)}
+h1{margin:0;font-size:32px}
+main{max-width:650px;margin:auto;padding:18px}
+.hero{text-align:center;padding:25px 0}
+.card{background:#211936;border-radius:18px;
+padding:18px;margin:14px 0;border:1px solid #3c2b57}
+button,input{width:100%;padding:14px;
+border:0;border-radius:12px;font-size:16px;
+margin:6px 0}
+button{background:linear-gradient(90deg,#852bff,#e832a5);
+color:white;cursor:pointer}
+.secondary{background:#392951}
+input{background:#120e21;color:white}
+.row{display:flex;gap:10px}
+.row button{flex:1}
+#status{text-align:center;color:#ffc568}
+#chat{display:none}
+#messages{height:180px;overflow:auto;padding:10px}
+.msg{background:#392951;padding:10px;
+border-radius:10px;margin:6px 0;overflow-wrap:anywhere}
+small{color:#c5b6df}
+</style>
 </head>
-
 <body>
-  <header>
-    <h1>🎙️ Voice Adda</h1>
-    <p>बोलो • सुनो • दोस्त बनाओ</p>
-  </header>
 
-  <main>
-    <h2>Live Voice Rooms</h2>
+<header>
+<h1>🎙️ Voice Adda</h1>
+<p>बोलो • सुनो • दोस्त बनाओ</p>
+</header>
 
-    <div class="room">
-      <h3>🇮🇳 Hindi Adda</h3>
-      <p>हिंदी में बातचीत</p>
-      <button class="join" onclick="joinRoom('Hindi Adda')">
-        Join Room
-      </button>
-    </div>
+<main>
+<div class="hero">
+<h2>अपनी आवाज़ से दुनिया जोड़ो</h2>
+<p>Hindi & English Voice Rooms</p>
+</div>
 
-    <div class="room">
-      <h3>🌍 English Lounge</h3>
-      <p>Talk and make friends</p>
-      <button class="join" onclick="joinRoom('English Lounge')">
-        Join Room
-      </button>
-    </div>
+<section id="rooms">
+<h2>🔥 Voice Rooms</h2>
 
-    <h2>अपना कमरा बनाएँ</h2>
+<div class="card">
+<h3>🇮🇳 Hindi Adda</h3>
+<small>हिंदी में बातें और दोस्ती</small>
+<button onclick="joinRoom('Hindi Adda')">
+Join Room 🎧</button>
+</div>
 
-    <input id="roomName"
-           placeholder="Room name">
+<div class="card">
+<h3>🌍 English Lounge</h3>
+<small>Talk and make friends</small>
+<button onclick="joinRoom('English Lounge')">
+Join Room 🎧</button>
+</div>
 
-    <button onclick="createRoom()">
-      + Create Room
-    </button>
+<div class="card">
+<h3>🎵 Music Adda</h3>
+<small>संगीत और मस्ती</small>
+<button onclick="joinRoom('Music Adda')">
+Join Room 🎧</button>
+</div>
 
-    <p id="status"></p>
-  </main>
+<div class="card">
+<h3>✨ अपना कमरा बनाओ</h3>
+<input id="roomName" placeholder="Room का नाम">
+<button onclick="createRoom()">Create Room</button>
+</div>
+</section>
 
-  <script>
-    function joinRoom(name){
-      document.getElementById('status').textContent =
-        name + ' चुना गया।';
-    }
+<section id="chat" class="card">
+<h2 id="roomTitle"></h2>
+<p id="micStatus">माइक बंद है</p>
 
-    function createRoom(){
-      const input = document.getElementById('roomName');
-      const name = input.value.trim();
+<div class="row">
+<button onclick="toggleMic()">🎤 Mic</button>
+<button class="secondary" onclick="leaveRoom()">Leave</button>
+</div>
 
-      if(!name){
-        alert('कमरे का नाम लिखें');
-        return;
-      }
+<h3>💬 Chat</h3>
+<div id="messages"></div>
+<input id="message" placeholder="Message लिखें">
+<button onclick="sendMessage()">Send</button>
+</section>
 
-      const room = document.createElement('div');
-      room.className = 'room';
+<p id="status"></p>
+</main>
 
-      const title = document.createElement('h3');
-      title.textContent = '🎙️ ' + name;
+<script>
+let stream=null;
+let currentRoom='';
+const status=document.getElementById('status');
 
-      const button = document.createElement('button');
-      button.textContent = 'Join Room';
-      button.className = 'join';
-      button.onclick = () => joinRoom(name);
+function joinRoom(name){
+ currentRoom=name;
+ document.getElementById('rooms').style.display='none';
+ document.getElementById('chat').style.display='block';
+ document.getElementById('roomTitle').textContent='🎙️ '+name;
+ document.getElementById('messages').replaceChildren();
+ status.textContent='आप '+name+' में हैं';
+}
 
-      room.append(title,button);
-      document.querySelector('main').prepend(room);
+function createRoom(){
+ const input=document.getElementById('roomName');
+ const name=input.value.trim();
+ if(!name){status.textContent='पहले Room का नाम लिखें';return;}
+ joinRoom(name);
+ input.value='';
+}
 
-      input.value = '';
-    }
-  </script>
+async function toggleMic(){
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+  document.getElementById('micStatus').textContent='माइक बंद है';
+  return;
+ }
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  document.getElementById('micStatus').textContent='🎤 माइक चालू है';
+ }catch(e){
+  document.getElementById('micStatus').textContent='माइक की अनुमति दें';
+ }
+}
+
+function sendMessage(){
+ const input=document.getElementById('message');
+ const value=input.value.trim();
+ if(!value)return;
+ const div=document.createElement('div');
+ div.className='msg';
+ div.textContent=value;
+ document.getElementById('messages').appendChild(div);
+ input.value='';
+}
+
+function leaveRoom(){
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+ }
+ document.getElementById('micStatus').textContent='माइक बंद है';
+ document.getElementById('chat').style.display='none';
+ document.getElementById('rooms').style.display='block';
+ status.textContent='आप Room से बाहर आ गए';
+ currentRoom='';
+}
+</script>
 </body>
 </html>
